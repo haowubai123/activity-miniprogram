@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "KOL见面会",
+  "navigationBarBackgroundColor": "#101a24",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "meet-rule-modal": "../../../components/meet-rule-modal/index"
+  }
+}

@@ -1,0 +1,62 @@
+<view class="meet-page">
+  <scroll-view class="meet-page__scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="meet-page__shell">
+      <view class="meet-page__header meet-header">
+        <text class="meet-header__watermark">VALORANT</text>
+        <text class="meet-header__title">见面会</text>
+        <text class="meet-header__subtitle">MEET AND GREET</text>
+        <view class="meet-header__marks">
+          <text>⌄</text>
+          <text>∘</text>
+          <text>▪</text>
+        </view>
+      </view>
+
+      <!-- 人物主视觉：结构化模拟蓝湖人物海报，便于后续替换真实资源。 -->
+      <view class="meet-page__poster meet-poster">
+        <view class="meet-poster__blueprint"></view>
+
+        <block wx:for="{{guests}}" wx:key="id">
+          <view class="meet-poster__guest meet-poster__guest--{{item.side}}">
+            <view class="meet-poster__avatar meet-poster__avatar--{{item.side}}"></view>
+            <text class="meet-poster__name">{{item.name}}</text>
+          </view>
+        </block>
+
+        <view class="meet-poster__copy">
+          <block wx:for="{{titleLines}}" wx:key="*this">
+            <text class="meet-poster__title">{{item}}</text>
+          </block>
+        </view>
+
+        <text class="meet-poster__date">{{date}}</text>
+      </view>
+
+      <view class="meet-page__actions meet-actions">
+        <text class="meet-actions__tips">{{qualification}}</text>
+        <button class="meet-actions__button" hover-class="meet-actions__button--hover" bindtap="handleScheduleTap">
+          查看日程安排
+        </button>
+        <text class="meet-actions__rule" bindtap="handleRuleTap">见面会资格获取规则</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="meet-page__tabbar tabbar">
+    <block wx:for="{{tabs}}" wx:key="key">
+      <view
+        class="tabbar__item {{item.active ? 'tabbar__item--active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="handleTabTap"
+      >
+        <text class="tabbar__icon">{{item.icon}}</text>
+        <text class="tabbar__text">{{item.text}}</text>
+      </view>
+    </block>
+  </view>
+
+  <meet-rule-modal
+    visible="{{showRuleModal}}"
+    bindclose="closeRuleModal"
+  />
+</view>

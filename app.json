@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "subpackages": [
+    {
+      "root": "packageActivity",
+      "name": "activity",
+      "pages": [
+        "pages/map/index",
+        "pages/checkin/index",
+        "pages/prize/index",
+        "pages/meet/index",
+        "pages/meet-schedule/index"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "一起页赛 · 长沙",
+    "navigationBarBackgroundColor": "#101a24",
+    "backgroundColor": "#07111a"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

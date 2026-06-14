@@ -1,0 +1,200 @@
+.changsha-washou-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
+}
+
+.changsha-washou-modal__mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 220ms ease;
+}
+
+.changsha-washou-modal__mask--enter {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.changsha-washou-modal__mask--leave {
+  background: rgba(0, 0, 0, 0);
+}
+
+.changsha-washou-modal__sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 282rpx;
+  padding: 42rpx 44rpx 46rpx;
+  opacity: 0;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06), transparent 38%),
+    linear-gradient(315deg, rgba(36, 91, 255, 0.18), transparent 48%),
+    #101d2b;
+  transform: translateY(100%);
+  transition: opacity 220ms ease, transform 280ms cubic-bezier(0.2, 0.9, 0.22, 1);
+}
+
+.changsha-washou-modal__sheet--enter {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.changsha-washou-modal__sheet--leave {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.changsha-washou-modal__close {
+  position: absolute;
+  right: 24rpx;
+  top: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52rpx;
+  height: 52rpx;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 42rpx;
+  line-height: 1;
+}
+
+.changsha-washou-modal__profile {
+  display: grid;
+  grid-template-columns: 116rpx 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 24rpx;
+  align-items: center;
+  padding-right: 40rpx;
+}
+
+.changsha-washou-modal__avatar {
+  position: relative;
+  grid-row: 1 / span 2;
+  width: 112rpx;
+  height: 112rpx;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 44%, #f7f7f2 0 32%, #9ba8b5 33% 58%, #2d3b4d 59% 100%);
+  border: 4rpx solid rgba(255, 255, 255, 0.86);
+  border-radius: 50%;
+  box-shadow: 0 10rpx 26rpx rgba(0, 0, 0, 0.32);
+}
+
+.changsha-washou-modal__ear {
+  position: absolute;
+  top: 10rpx;
+  width: 34rpx;
+  height: 46rpx;
+  background: #4d5c70;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.changsha-washou-modal__ear--left {
+  left: 18rpx;
+  transform: rotate(-18deg);
+}
+
+.changsha-washou-modal__ear--right {
+  right: 18rpx;
+  transform: rotate(18deg);
+}
+
+.changsha-washou-modal__face {
+  position: absolute;
+  left: 18rpx;
+  right: 18rpx;
+  bottom: 15rpx;
+  height: 66rpx;
+  background: #f4f4ef;
+  border-radius: 50% 50% 46% 46%;
+}
+
+.changsha-washou-modal__eye {
+  position: absolute;
+  top: 20rpx;
+  width: 9rpx;
+  height: 9rpx;
+  background: #0b1018;
+  border-radius: 50%;
+}
+
+.changsha-washou-modal__eye--left {
+  left: 20rpx;
+}
+
+.changsha-washou-modal__eye--right {
+  right: 20rpx;
+}
+
+.changsha-washou-modal__muzzle {
+  position: absolute;
+  left: 50%;
+  bottom: 13rpx;
+  width: 34rpx;
+  height: 22rpx;
+  background: #dfe1dc;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.changsha-washou-modal__muzzle::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4rpx;
+  width: 10rpx;
+  height: 8rpx;
+  background: #151920;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.changsha-washou-modal__name {
+  display: block;
+  color: #ffffff;
+  font-size: 29rpx;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.changsha-washou-modal__name-no {
+  color: #ff4b5c;
+}
+
+.changsha-washou-modal__id {
+  display: block;
+  margin-top: 12rpx;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 18rpx;
+  line-height: 1.2;
+}
+
+.changsha-washou-modal__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 330rpx;
+  height: 64rpx;
+  margin: 34rpx 0 0 140rpx;
+  padding: 0;
+  color: #ffffff;
+  font-size: 25rpx;
+  font-weight: 700;
+  line-height: 64rpx;
+  background: #ff4b5c;
+  border-radius: 0;
+}
+
+.changsha-washou-modal__button::after {
+  border: 0;
+}
+
+.changsha-washou-modal__button--hover {
+  background: #e7394a;
+}

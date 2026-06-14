@@ -1,0 +1,195 @@
+$sheet-bg: #101d2b;
+$card-bg: rgba(7, 17, 29, 0.78);
+$blue: #245bff;
+$qq-blue: #1598ff;
+$wechat-green: #33d64f;
+$lime: #bcff2f;
+$text-main: #ffffff;
+$text-muted: rgba(255, 255, 255, 0.76);
+
+.platform-select-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
+
+  &__mask {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0);
+    transition: background 220ms ease;
+  }
+
+  &__mask--enter {
+    background: rgba(0, 0, 0, 0.72);
+  }
+
+  &__mask--leave {
+    background: rgba(0, 0, 0, 0);
+  }
+
+  &__sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 34rpx 34rpx 48rpx;
+    opacity: 0;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.06), transparent 36%),
+      linear-gradient(315deg, rgba(36, 91, 255, 0.2), transparent 46%),
+      $sheet-bg;
+    transform: translateY(100%);
+    transition: opacity 220ms ease, transform 280ms cubic-bezier(0.2, 0.9, 0.22, 1);
+  }
+
+  &__sheet--enter {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &__sheet--leave {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+
+  &__handle {
+    width: 80rpx;
+    height: 6rpx;
+    margin: 0 auto 22rpx;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  &__title {
+    display: block;
+    color: $text-main;
+    font-size: 30rpx;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22rpx;
+    margin-top: 28rpx;
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180rpx;
+    background: $card-bg;
+    border: 2rpx solid rgba(36, 91, 255, 0.7);
+  }
+
+  &__item--active {
+    border-color: $lime;
+    box-shadow: 0 0 0 1rpx rgba(188, 255, 47, 0.2), inset 0 0 24rpx rgba(188, 255, 47, 0.08);
+  }
+
+  &__corner {
+    position: absolute;
+    width: 26rpx;
+    height: 26rpx;
+    opacity: 0;
+    border-color: $lime;
+    border-style: solid;
+  }
+
+  &__item--active &__corner {
+    opacity: 1;
+  }
+
+  &__corner--tl {
+    left: -2rpx;
+    top: -2rpx;
+    border-width: 4rpx 0 0 4rpx;
+  }
+
+  &__corner--br {
+    right: -2rpx;
+    bottom: -2rpx;
+    border-width: 0 4rpx 4rpx 0;
+  }
+
+  &__icon {
+    position: relative;
+    width: 78rpx;
+    height: 64rpx;
+  }
+
+  &__bubble {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  &__bubble--main {
+    left: 6rpx;
+    top: 6rpx;
+    width: 48rpx;
+    height: 40rpx;
+  }
+
+  &__bubble--sub {
+    right: 2rpx;
+    bottom: 2rpx;
+    width: 42rpx;
+    height: 34rpx;
+  }
+
+  &__icon--qq &__bubble--main {
+    background: $qq-blue;
+  }
+
+  &__icon--qq &__bubble--sub {
+    background: rgba(21, 152, 255, 0.74);
+  }
+
+  &__icon--wechat &__bubble--main {
+    background: $wechat-green;
+  }
+
+  &__icon--wechat &__bubble--sub {
+    background: rgba(51, 214, 79, 0.74);
+  }
+
+  &__bubble::before,
+  &__bubble::after {
+    content: "";
+    position: absolute;
+    top: 14rpx;
+    width: 6rpx;
+    height: 6rpx;
+    background: rgba(6, 18, 28, 0.82);
+    border-radius: 50%;
+  }
+
+  &__bubble::before {
+    left: 14rpx;
+  }
+
+  &__bubble::after {
+    right: 14rpx;
+  }
+
+  &__text {
+    margin-top: 16rpx;
+    color: $text-muted;
+    font-size: 24rpx;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__item--active &__text {
+    color: $text-main;
+  }
+}

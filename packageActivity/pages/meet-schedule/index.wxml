@@ -1,0 +1,37 @@
+<view class="schedule-page">
+  <scroll-view class="schedule-page__scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="schedule-page__header schedule-header">
+      <text class="schedule-header__watermark">VALORANT</text>
+      <text class="schedule-header__title">日程安排</text>
+      <text class="schedule-header__subtitle">SCHEDULE</text>
+      <view class="schedule-header__marks">
+        <text>⌄</text>
+        <text>∘</text>
+        <text>−</text>
+        <text>▪</text>
+      </view>
+    </view>
+
+    <view class="schedule-page__timeline timeline">
+      <block wx:for="{{schedules}}" wx:key="id">
+        <view class="timeline__item">
+          <view class="timeline__date">
+            <block wx:for="{{item.date}}" wx:key="*this">
+              <text>{{item}}</text>
+            </block>
+          </view>
+          <view class="timeline__line"></view>
+
+          <view class="timeline__card schedule-card schedule-card--{{item.tone}}">
+            <view class="schedule-card__avatar schedule-card__avatar--{{item.tone}}"></view>
+            <view class="schedule-card__content">
+              <text class="schedule-card__time">{{item.time}}</text>
+              <text class="schedule-card__name">{{item.name}}</text>
+              <text class="schedule-card__desc">{{item.desc}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+</view>

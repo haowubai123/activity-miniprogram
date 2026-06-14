@@ -1,0 +1,47 @@
+<view wx:if="{{mounted}}" class="my-prize-redeemed-modal">
+  <view class="my-prize-redeemed-modal__mask {{maskClass}}" bindtap="handleMaskTap"></view>
+
+  <view class="my-prize-redeemed-modal__content">
+    <view class="my-prize-redeemed-modal__panel {{panelClass}}" catchtap="handlePanelTap">
+      <view class="my-prize-redeemed-modal__rail my-prize-redeemed-modal__rail--left"></view>
+      <view class="my-prize-redeemed-modal__rail my-prize-redeemed-modal__rail--right"></view>
+
+      <view class="my-prize-redeemed-modal__inner">
+        <text class="my-prize-redeemed-modal__watermark">VALORANT</text>
+        <text class="my-prize-redeemed-modal__title">{{title}}</text>
+        <text class="my-prize-redeemed-modal__subtitle">该兑奖码已完成核销</text>
+
+        <view class="my-prize-redeemed-modal__prize-card">
+          <view class="my-prize-redeemed-modal__keyboard">
+            <block wx:for="{{keyboardKeys}}" wx:key="*this">
+              <view class="my-prize-redeemed-modal__key"></view>
+            </block>
+          </view>
+          <view class="my-prize-redeemed-modal__prize-info">
+            <text class="my-prize-redeemed-modal__prize-name">{{prizeName}}</text>
+            <text class="my-prize-redeemed-modal__prize-code">兑换码 {{exchangeCode}}</text>
+          </view>
+          <text class="my-prize-redeemed-modal__arrow">›</text>
+        </view>
+
+        <view class="my-prize-redeemed-modal__qr">
+          <block wx:for="{{qrRows}}" wx:key="id" wx:for-item="row">
+            <view class="my-prize-redeemed-modal__qr-row">
+              <block wx:for="{{row.cells}}" wx:key="id" wx:for-item="cell">
+                <view class="my-prize-redeemed-modal__qr-cell {{cell.active ? 'my-prize-redeemed-modal__qr-cell--active' : ''}}"></view>
+              </block>
+            </view>
+          </block>
+
+          <view class="my-prize-redeemed-modal__stamp">
+            <text>{{stampText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="my-prize-redeemed-modal__close" bindtap="requestClose">
+      <text>×</text>
+    </view>
+  </view>
+</view>

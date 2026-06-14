@@ -1,0 +1,116 @@
+<view class="map-page">
+  <scroll-view class="map-page__scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <!-- 顶部主视觉：用结构化元素承载活动信息，后续可替换为真实 KV 图。 -->
+    <view class="map-page__hero hero-card">
+      <view class="hero-card__meta">
+        <text>光子竞技</text>
+        <text>瓦赛特别企划</text>
+        <text>全国巡游</text>
+      </view>
+      <view class="hero-card__content">
+        <text class="hero-card__eyebrow">长沙站 / 7.5-7.7</text>
+        <text class="hero-card__title">一起页赛</text>
+        <text class="hero-card__subtitle">解锁城市打卡路线，赢限定奖励</text>
+      </view>
+      <view class="hero-card__stage">
+        <view class="hero-card__character hero-card__character--lead"></view>
+        <view class="hero-card__character hero-card__character--left"></view>
+        <view class="hero-card__character hero-card__character--right"></view>
+      </view>
+    </view>
+
+    <view class="map-page__body">
+      <!-- 我的打卡进度。 -->
+      <view class="progress-card">
+        <view class="progress-card__header">
+          <text class="progress-card__title">我的打卡进度</text>
+          <view class="progress-card__rank">
+            <text class="progress-card__rank-current">{{progress.current}}</text>
+            <text>/ {{progress.total}} 履位</text>
+          </view>
+        </view>
+
+        <view class="progress-card__bar">
+          <view class="progress-card__bar-fill" style="width: {{progress.percent}}%;"></view>
+        </view>
+
+        <view class="progress-card__score">
+          <text>累计积分 {{progress.points}} PT</text>
+          <text>距下级 {{progress.nextPoints}} PT →</text>
+        </view>
+
+        <view class="progress-card__stats">
+          <view class="progress-card__stat">
+            <text class="progress-card__stat-label">DAY</text>
+            <text class="progress-card__stat-value">{{progress.day}}</text>
+          </view>
+          <view class="progress-card__stat">
+            <text class="progress-card__stat-label">在线玩家</text>
+            <text class="progress-card__stat-value">{{progress.players}}</text>
+          </view>
+          <view class="progress-card__stat">
+            <text class="progress-card__stat-label">天气</text>
+            <text class="progress-card__stat-value">{{progress.weather}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 地图路线：节点由 JS 数据驱动，便于后续接蓝湖/接口数据。 -->
+      <view class="guide-map">
+        <view class="guide-map__header">
+          <text class="guide-map__title">全国大赛游玩指南</text>
+        </view>
+
+        <view class="guide-map__canvas">
+          <view class="guide-map__mascot"></view>
+          <view class="guide-map__route"></view>
+
+          <block wx:for="{{venues}}" wx:key="id">
+            <view
+              class="guide-map__node guide-map__node--{{item.placement}}"
+              style="top: {{item.top}}rpx; left: {{item.left}}rpx;"
+              data-id="{{item.id}}"
+              bindtap="handleVenueTap"
+            >
+              <view class="guide-map__photo guide-map__photo--{{item.imageTone}}">
+                <text wx:if="{{item.status === 'done'}}" class="guide-map__stamp">已打卡</text>
+              </view>
+              <text class="guide-map__name">{{item.name}}</text>
+              <text class="guide-map__desc">{{item.desc}}</text>
+            </view>
+          </block>
+
+          <view class="guide-map__check guide-map__check--done guide-map__check--one">✓</view>
+          <view class="guide-map__check guide-map__check--done guide-map__check--two">✓</view>
+          <view class="guide-map__check guide-map__check--active">⌄</view>
+          <view class="guide-map__check guide-map__check--four">⌄</view>
+          <view class="guide-map__check guide-map__check--five">⌄</view>
+
+          <view class="guide-map__legend">
+            <view class="guide-map__legend-item">
+              <view class="guide-map__legend-dot guide-map__legend-dot--done"></view>
+              <text>已打卡</text>
+            </view>
+            <view class="guide-map__legend-item">
+              <view class="guide-map__legend-dot guide-map__legend-dot--todo"></view>
+              <text>未打卡</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="map-page__tabbar tabbar">
+    <block wx:for="{{tabs}}" wx:key="key">
+      <view
+        class="tabbar__item {{item.active ? 'tabbar__item--active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="handleTabTap"
+      >
+        <text class="tabbar__icon">{{item.icon}}</text>
+        <text class="tabbar__text">{{item.text}}</text>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,43 @@
+<view wx:if="{{mounted}}" class="redeem-fail-modal">
+  <view class="redeem-fail-modal__mask {{maskClass}}" bindtap="handleMaskTap"></view>
+
+  <view class="redeem-fail-modal__content">
+    <view class="redeem-fail-modal__panel {{panelClass}}" catchtap="handlePanelTap">
+      <text class="redeem-fail-modal__title">{{title}}</text>
+
+      <view class="redeem-fail-modal__poster">
+        <text class="redeem-fail-modal__poster-title">一起行赛</text>
+        <text class="redeem-fail-modal__poster-subtitle">VALORANT NATIONAL EVENT</text>
+
+        <view class="redeem-fail-modal__hero">
+          <view class="redeem-fail-modal__hero-body"></view>
+          <view class="redeem-fail-modal__hero-arm redeem-fail-modal__hero-arm--left"></view>
+          <view class="redeem-fail-modal__hero-arm redeem-fail-modal__hero-arm--right"></view>
+        </view>
+
+        <block wx:for="{{floatMarks}}" wx:key="*this">
+          <view class="redeem-fail-modal__mark redeem-fail-modal__mark--{{index}}"></view>
+        </block>
+
+        <view class="redeem-fail-modal__finder">
+          <view class="redeem-fail-modal__corner redeem-fail-modal__corner--tl"></view>
+          <view class="redeem-fail-modal__corner redeem-fail-modal__corner--tr"></view>
+          <view class="redeem-fail-modal__corner redeem-fail-modal__corner--bl"></view>
+          <view class="redeem-fail-modal__corner redeem-fail-modal__corner--br"></view>
+        </view>
+
+        <view class="redeem-fail-modal__dialog">
+          <text class="redeem-fail-modal__fail-title">{{failTitle}}</text>
+          <text class="redeem-fail-modal__fail-reason">{{failReason}}</text>
+          <view class="redeem-fail-modal__dialog-close" bindtap="requestClose">
+            <text>×</text>
+          </view>
+        </view>
+      </view>
+
+      <button class="redeem-fail-modal__button" hover-class="redeem-fail-modal__button--hover" bindtap="handleRetryTap">
+        {{buttonText}}
+      </button>
+    </view>
+  </view>
+</view>

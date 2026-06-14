@@ -1,0 +1,203 @@
+$page-bg: #07111a;
+$panel-bg: #102030;
+$panel-deep: #07111a;
+$blue: #245bff;
+$lime: #b9ff27;
+$text-main: #ffffff;
+$text-muted: rgba(255, 255, 255, 0.58);
+
+.schedule-page {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 68% 120rpx, rgba(36, 91, 255, 0.18), transparent 300rpx),
+    linear-gradient(180deg, #132333 0%, $page-bg 44%, #050b12 100%);
+
+  &__scroll {
+    height: 100vh;
+  }
+
+  &__timeline {
+    padding: 42rpx 42rpx 84rpx 26rpx;
+  }
+}
+
+.schedule-header {
+  position: relative;
+  padding-top: 56rpx;
+  text-align: center;
+
+  &__watermark {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 36rpx;
+    color: rgba(255, 255, 255, 0.035);
+    font-size: 88rpx;
+    font-weight: 900;
+    letter-spacing: 6rpx;
+  }
+
+  &__title {
+    position: relative;
+    z-index: 2;
+    display: block;
+    color: $text-main;
+    font-size: 44rpx;
+    font-weight: 900;
+    line-height: 1.1;
+    text-shadow: 0 8rpx 0 rgba(0, 0, 0, 0.3);
+  }
+
+  &__subtitle {
+    position: relative;
+    z-index: 2;
+    display: block;
+    margin-top: 8rpx;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 18rpx;
+    letter-spacing: 5rpx;
+  }
+
+  &__marks {
+    display: flex;
+    justify-content: center;
+    gap: 70rpx;
+    margin-top: 36rpx;
+    color: $lime;
+    font-size: 24rpx;
+    line-height: 1;
+  }
+}
+
+.timeline {
+  &__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 74rpx 36rpx 1fr;
+    min-height: 236rpx;
+  }
+
+  &__date {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 28rpx;
+    color: $lime;
+    font-size: 32rpx;
+    font-weight: 900;
+    line-height: 0.9;
+  }
+
+  &__line {
+    position: relative;
+  }
+
+  &__line::before {
+    content: "";
+    position: absolute;
+    left: 17rpx;
+    top: 74rpx;
+    bottom: -28rpx;
+    width: 2rpx;
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  &__line::after {
+    content: "";
+    position: absolute;
+    left: 11rpx;
+    top: 66rpx;
+    width: 14rpx;
+    height: 14rpx;
+    border-radius: 50%;
+    background: $lime;
+    box-shadow: 0 0 16rpx rgba(185, 255, 39, 0.65);
+  }
+}
+
+.schedule-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 220rpx 1fr;
+  height: 156rpx;
+  margin-top: 12rpx;
+  border: 2rpx solid rgba(185, 255, 39, 0.82);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent 42%),
+    rgba(11, 26, 39, 0.92);
+  box-shadow: 0 16rpx 28rpx rgba(0, 0, 0, 0.24);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -2rpx;
+    right: -2rpx;
+    width: 178rpx;
+    height: 32rpx;
+    background: $lime;
+    clip-path: polygon(20rpx 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  &__avatar {
+    align-self: end;
+    width: 210rpx;
+    height: 148rpx;
+    margin-left: 4rpx;
+    background:
+      radial-gradient(circle at 50% 28%, #ffe1d5 0 42rpx, transparent 43rpx),
+      linear-gradient(150deg, #151a27 0 34%, #b9ff6f 35% 76%, #e8ffe7 77%);
+    filter: drop-shadow(0 10rpx 14rpx rgba(0, 0, 0, 0.2));
+  }
+
+  &__avatar--gray {
+    background:
+      radial-gradient(circle at 50% 28%, #f3d4ca 0 42rpx, transparent 43rpx),
+      linear-gradient(150deg, #151a27 0 36%, #d8dde4 37% 74%, #556172 75%);
+  }
+
+  &__avatar--purple {
+    background:
+      radial-gradient(circle at 50% 28%, #f1cfc7 0 42rpx, transparent 43rpx),
+      linear-gradient(150deg, #19172d 0 36%, #3a2c89 37% 76%, #111727 77%);
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+    padding: 34rpx 24rpx 18rpx 12rpx;
+    text-align: right;
+  }
+
+  &__time {
+    position: absolute;
+    top: 4rpx;
+    right: 20rpx;
+    color: #07111a;
+    font-size: 20rpx;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  &__name {
+    color: $text-main;
+    font-size: 30rpx;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  &__desc {
+    display: block;
+    max-width: 260rpx;
+    margin-top: 10rpx;
+    color: $text-muted;
+    font-size: 20rpx;
+    line-height: 1.35;
+  }
+}

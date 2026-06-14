@@ -1,0 +1,93 @@
+<view class="checkin-page">
+  <scroll-view class="checkin-page__scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <!-- 活动概要，承接蓝湖顶部“7大区域全打卡”主视觉。 -->
+    <view class="checkin-page__hero checkin-hero">
+      <view class="checkin-hero__copy">
+        <text class="checkin-hero__title">7大区域</text>
+        <text class="checkin-hero__title">全打卡冲限定皮肤</text>
+        <text class="checkin-hero__subtitle">PARTICIPATE · CHECK-IN · UNLOCK</text>
+      </view>
+      <view class="checkin-hero__orb"></view>
+    </view>
+
+    <view class="checkin-page__summary summary-panel">
+      <block wx:for="{{summary}}" wx:key="label">
+        <view class="summary-panel__item">
+          <text class="summary-panel__value {{item.highlight ? 'summary-panel__value--active' : ''}}">
+            {{item.value}}
+          </text>
+          <text class="summary-panel__label">{{item.label}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="checkin-page__marks">
+      <text>▪</text>
+      <text>−</text>
+      <text>∘</text>
+      <text>⌃</text>
+    </view>
+
+    <view class="checkin-page__filters task-filter">
+      <block wx:for="{{filters}}" wx:key="key">
+        <view
+          class="task-filter__item {{activeFilter === item.key ? 'task-filter__item--active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="handleFilterTap"
+        >
+          <text>{{item.text}}</text>
+          <text class="task-filter__count">{{item.count}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="checkin-page__list">
+      <block wx:for="{{visibleTasks}}" wx:key="id">
+        <view class="task-card task-card--{{item.accent}}" data-id="{{item.id}}" bindtap="handleTaskTap">
+          <view class="task-card__avatar">
+            <view class="task-card__avatar-face"></view>
+          </view>
+
+          <view class="task-card__content">
+            <view class="task-card__title-row">
+              <text class="task-card__title">{{item.code}} · {{item.title}}</text>
+              <text wx:if="{{item.stamped}}" class="task-card__stamp">已打卡</text>
+            </view>
+            <text class="task-card__desc">{{item.desc}}</text>
+
+            <view class="task-card__tags">
+              <text class="task-card__tag task-card__tag--type">{{item.typeText}}</text>
+              <text class="task-card__tag">{{item.points}}</text>
+              <text class="task-card__tag">{{item.area}}</text>
+            </view>
+          </view>
+
+          <view class="task-card__footer">
+            <text class="task-card__progress">{{item.progressText}}</text>
+            <button
+              class="task-card__button {{item.status === 'claimed' ? 'task-card__button--muted' : ''}}"
+              hover-class="task-card__button--hover"
+              data-id="{{item.id}}"
+              catchtap="handleTaskTap"
+            >
+              {{item.statusText}}
+            </button>
+          </view>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <view class="checkin-page__tabbar tabbar">
+    <block wx:for="{{tabs}}" wx:key="key">
+      <view
+        class="tabbar__item {{item.active ? 'tabbar__item--active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="handleTabTap"
+      >
+        <text class="tabbar__icon">{{item.icon}}</text>
+        <text class="tabbar__text">{{item.text}}</text>
+      </view>
+    </block>
+  </view>
+</view>

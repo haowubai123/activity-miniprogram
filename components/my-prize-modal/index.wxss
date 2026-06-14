@@ -1,0 +1,224 @@
+.my-prize-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
+}
+
+.my-prize-modal__mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 220ms ease;
+}
+
+.my-prize-modal__mask--enter {
+  background: rgba(0, 0, 0, 0.76);
+}
+
+.my-prize-modal__mask--leave {
+  background: rgba(0, 0, 0, 0);
+}
+
+.my-prize-modal__content {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-50%);
+}
+
+.my-prize-modal__panel {
+  position: relative;
+  width: 662rpx;
+  opacity: 0;
+  transform: translateY(36rpx) scale(0.96);
+  transition: opacity 240ms ease, transform 260ms cubic-bezier(0.2, 0.9, 0.22, 1);
+}
+
+.my-prize-modal__panel--enter {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.my-prize-modal__panel--leave {
+  opacity: 0;
+  transform: translateY(24rpx) scale(0.98);
+}
+
+.my-prize-modal__rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34rpx;
+  background: linear-gradient(180deg, #245bff, rgba(36, 91, 255, 0.32));
+}
+
+.my-prize-modal__rail--left {
+  left: 0;
+}
+
+.my-prize-modal__rail--right {
+  right: 0;
+}
+
+.my-prize-modal__inner {
+  position: relative;
+  z-index: 2;
+  margin: 0 24rpx;
+  padding: 48rpx 42rpx 44rpx;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent 38%),
+    linear-gradient(315deg, rgba(36, 91, 255, 0.16), transparent 48%),
+    #0c1a27;
+  border: 3rpx solid #245bff;
+  box-shadow: 0 24rpx 60rpx rgba(0, 0, 0, 0.36);
+}
+
+.my-prize-modal__watermark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 58rpx;
+  color: rgba(255, 255, 255, 0.035);
+  font-size: 70rpx;
+  font-weight: 900;
+  text-align: center;
+}
+
+.my-prize-modal__title {
+  position: relative;
+  z-index: 1;
+  display: block;
+  color: #ffffff;
+  font-size: 38rpx;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.my-prize-modal__subtitle {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 18rpx;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 20rpx;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.my-prize-modal__prize-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: 144rpx;
+  margin-top: 34rpx;
+  padding: 18rpx 58rpx 18rpx 18rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2rpx solid rgba(188, 255, 47, 0.38);
+}
+
+.my-prize-modal__keyboard {
+  display: grid;
+  flex: 0 0 200rpx;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4rpx;
+  padding: 16rpx;
+  background: linear-gradient(180deg, #ffd84a, #9f481c);
+  border-radius: 8rpx;
+  box-shadow: 0 12rpx 24rpx rgba(0, 0, 0, 0.28);
+}
+
+.my-prize-modal__key {
+  height: 14rpx;
+  border-radius: 3rpx;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.my-prize-modal__key:nth-child(4n) {
+  background: #ff624a;
+}
+
+.my-prize-modal__key:nth-child(7n) {
+  background: #5d3527;
+}
+
+.my-prize-modal__prize-info {
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.my-prize-modal__prize-name {
+  display: block;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 19rpx;
+  line-height: 1.35;
+}
+
+.my-prize-modal__prize-code {
+  display: block;
+  margin-top: 12rpx;
+  color: rgba(188, 255, 47, 0.8);
+  font-size: 18rpx;
+  line-height: 1.2;
+}
+
+.my-prize-modal__arrow {
+  position: absolute;
+  right: 22rpx;
+  top: 50%;
+  color: #ff3b4e;
+  font-size: 64rpx;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.my-prize-modal__qr {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 304rpx;
+  height: 304rpx;
+  margin: 34rpx auto 0;
+  padding: 16rpx;
+  background: #ffffff;
+}
+
+.my-prize-modal__qr-row {
+  display: flex;
+  flex: 1;
+}
+
+.my-prize-modal__qr-cell {
+  flex: 1;
+  background: #ffffff;
+}
+
+.my-prize-modal__qr-cell--active {
+  background: #0c0c0c;
+}
+
+.my-prize-modal__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76rpx;
+  height: 76rpx;
+  margin-top: 24rpx;
+  color: #245bff;
+  font-size: 56rpx;
+  line-height: 1;
+}

@@ -1,0 +1,262 @@
+$panel-bg: #0c1a27;
+$blue: #245bff;
+$lime: #bcff2f;
+$red: #ff3b4e;
+$gold: #ffd84a;
+$text-main: #ffffff;
+$text-muted: rgba(255, 255, 255, 0.68);
+
+.my-prize-redeemed-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
+
+  &__mask {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0);
+    transition: background 220ms ease;
+  }
+
+  &__mask--enter {
+    background: rgba(0, 0, 0, 0.76);
+  }
+
+  &__mask--leave {
+    background: rgba(0, 0, 0, 0);
+  }
+
+  &__content {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateY(-50%);
+  }
+
+  &__panel {
+    position: relative;
+    width: 662rpx;
+    opacity: 0;
+    transform: translateY(36rpx) scale(0.96);
+    transition: opacity 240ms ease, transform 260ms cubic-bezier(0.2, 0.9, 0.22, 1);
+  }
+
+  &__panel--enter {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  &__panel--leave {
+    opacity: 0;
+    transform: translateY(24rpx) scale(0.98);
+  }
+
+  &__rail {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 34rpx;
+    background: linear-gradient(180deg, $blue, rgba(36, 91, 255, 0.32));
+  }
+
+  &__rail--left {
+    left: 0;
+  }
+
+  &__rail--right {
+    right: 0;
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 2;
+    margin: 0 24rpx;
+    padding: 48rpx 42rpx 44rpx;
+    overflow: hidden;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent 38%),
+      linear-gradient(315deg, rgba(36, 91, 255, 0.16), transparent 48%),
+      $panel-bg;
+    border: 3rpx solid $blue;
+    box-shadow: 0 24rpx 60rpx rgba(0, 0, 0, 0.36);
+  }
+
+  &__watermark {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 58rpx;
+    color: rgba(255, 255, 255, 0.035);
+    font-size: 70rpx;
+    font-weight: 900;
+    text-align: center;
+  }
+
+  &__title {
+    position: relative;
+    z-index: 1;
+    display: block;
+    color: $text-main;
+    font-size: 38rpx;
+    font-weight: 900;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  &__subtitle {
+    position: relative;
+    z-index: 1;
+    display: block;
+    margin-top: 18rpx;
+    color: $text-muted;
+    font-size: 20rpx;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  &__prize-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    min-height: 144rpx;
+    margin-top: 34rpx;
+    padding: 18rpx 58rpx 18rpx 18rpx;
+    background: rgba(255, 255, 255, 0.045);
+    border: 2rpx solid rgba(188, 255, 47, 0.3);
+  }
+
+  &__keyboard {
+    display: grid;
+    flex: 0 0 200rpx;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4rpx;
+    padding: 16rpx;
+    background: linear-gradient(180deg, $gold, #9f481c);
+    border-radius: 8rpx;
+    box-shadow: 0 12rpx 24rpx rgba(0, 0, 0, 0.28);
+  }
+
+  &__key {
+    height: 14rpx;
+    border-radius: 3rpx;
+    background: rgba(255, 255, 255, 0.78);
+  }
+
+  &__key:nth-child(4n) {
+    background: #ff624a;
+  }
+
+  &__key:nth-child(7n) {
+    background: #5d3527;
+  }
+
+  &__prize-info {
+    min-width: 0;
+    margin-left: 20rpx;
+  }
+
+  &__prize-name {
+    display: block;
+    color: $text-muted;
+    font-size: 19rpx;
+    line-height: 1.35;
+  }
+
+  &__prize-code {
+    display: block;
+    margin-top: 12rpx;
+    color: rgba(188, 255, 47, 0.72);
+    font-size: 18rpx;
+    line-height: 1.2;
+  }
+
+  &__arrow {
+    position: absolute;
+    right: 22rpx;
+    top: 50%;
+    color: $red;
+    font-size: 64rpx;
+    line-height: 1;
+    transform: translateY(-50%);
+  }
+
+  &__qr {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: 304rpx;
+    height: 304rpx;
+    margin: 34rpx auto 0;
+    padding: 16rpx;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  &__qr::after {
+    content: "";
+    position: absolute;
+    top: 16rpx;
+    right: 16rpx;
+    bottom: 16rpx;
+    left: 16rpx;
+    background: rgba(12, 26, 39, 0.42);
+  }
+
+  &__qr-row {
+    display: flex;
+    flex: 1;
+  }
+
+  &__qr-cell {
+    flex: 1;
+    background: #ffffff;
+  }
+
+  &__qr-cell--active {
+    background: #0c0c0c;
+  }
+
+  &__stamp {
+    position: absolute;
+    z-index: 2;
+    left: 72rpx;
+    top: 116rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 170rpx;
+    height: 54rpx;
+    color: #0d2a20;
+    font-size: 25rpx;
+    font-weight: 900;
+    background: $lime;
+    border: 4rpx solid rgba(13, 42, 32, 0.88);
+    transform: rotate(-13deg);
+    box-shadow: 0 8rpx 16rpx rgba(0, 0, 0, 0.2);
+  }
+
+  &__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76rpx;
+    height: 76rpx;
+    margin-top: 24rpx;
+    color: $blue;
+    font-size: 56rpx;
+    line-height: 1;
+  }
+}

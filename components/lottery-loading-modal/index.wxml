@@ -1,0 +1,13 @@
+<view wx:if="{{mounted}}" class="lottery-loading-modal">
+  <view class="lottery-loading-modal__mask {{maskClass}}"></view>
+
+  <view class="lottery-loading-modal__loader {{loaderClass}}">
+    <view class="lottery-loading-modal__ring">
+      <view class="lottery-loading-modal__bolt">
+        <view class="lottery-loading-modal__bolt-mark lottery-loading-modal__bolt-mark--top"></view>
+        <view class="lottery-loading-modal__bolt-mark lottery-loading-modal__bolt-mark--bottom"></view>
+      </view>
+    </view>
+    <text class="lottery-loading-modal__text">{{text}}</text>
+  </view>
+</view>

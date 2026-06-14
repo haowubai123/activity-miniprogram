@@ -1,0 +1,36 @@
+<view wx:if="{{mounted}}" class="scan-redeem-modal">
+  <view class="scan-redeem-modal__mask {{maskClass}}" bindtap="handleMaskTap"></view>
+
+  <view class="scan-redeem-modal__content">
+    <view class="scan-redeem-modal__panel {{panelClass}}" catchtap="handlePanelTap">
+      <text class="scan-redeem-modal__title">{{title}}</text>
+
+      <view class="scan-redeem-modal__poster">
+        <text class="scan-redeem-modal__poster-title">一起行赛</text>
+        <text class="scan-redeem-modal__poster-subtitle">VALORANT NATIONAL EVENT</text>
+
+        <view class="scan-redeem-modal__hero">
+          <view class="scan-redeem-modal__hero-body"></view>
+          <view class="scan-redeem-modal__hero-arm scan-redeem-modal__hero-arm--left"></view>
+          <view class="scan-redeem-modal__hero-arm scan-redeem-modal__hero-arm--right"></view>
+        </view>
+
+        <block wx:for="{{floatMarks}}" wx:key="*this">
+          <view class="scan-redeem-modal__mark scan-redeem-modal__mark--{{index}}"></view>
+        </block>
+
+        <view class="scan-redeem-modal__finder">
+          <view class="scan-redeem-modal__corner scan-redeem-modal__corner--tl"></view>
+          <view class="scan-redeem-modal__corner scan-redeem-modal__corner--tr"></view>
+          <view class="scan-redeem-modal__corner scan-redeem-modal__corner--bl"></view>
+          <view class="scan-redeem-modal__corner scan-redeem-modal__corner--br"></view>
+          <view class="scan-redeem-modal__scan-line"></view>
+        </view>
+      </view>
+
+      <button class="scan-redeem-modal__button" hover-class="scan-redeem-modal__button--hover" bindtap="handleScanTap">
+        {{buttonText}}
+      </button>
+    </view>
+  </view>
+</view>

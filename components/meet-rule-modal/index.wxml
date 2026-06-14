@@ -1,0 +1,29 @@
+<view wx:if="{{mounted}}" class="meet-rule-modal">
+  <view class="meet-rule-modal__mask {{maskClass}}" bindtap="handleMaskTap"></view>
+
+  <view class="meet-rule-modal__content">
+    <view class="meet-rule-modal__panel {{panelClass}}" catchtap="handlePanelTap">
+      <view class="meet-rule-modal__rail meet-rule-modal__rail--left"></view>
+      <view class="meet-rule-modal__rail meet-rule-modal__rail--right"></view>
+
+      <view class="meet-rule-modal__inner">
+        <text class="meet-rule-modal__title">{{title}}</text>
+
+        <view class="meet-rule-modal__rules">
+          <block wx:for="{{rules}}" wx:key="*this">
+            <view class="meet-rule-modal__rule">
+              <view class="meet-rule-modal__spark"></view>
+              <text class="meet-rule-modal__text">{{item}}</text>
+            </view>
+          </block>
+        </view>
+
+        <slot></slot>
+      </view>
+    </view>
+
+    <view class="meet-rule-modal__close" bindtap="requestClose">
+      <text>×</text>
+    </view>
+  </view>
+</view>

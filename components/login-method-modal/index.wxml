@@ -1,0 +1,25 @@
+<view wx:if="{{mounted}}" class="login-method-modal">
+  <view class="login-method-modal__mask {{maskClass}}" bindtap="handleMaskTap"></view>
+
+  <view class="login-method-modal__sheet {{sheetClass}}" catchtap="handleSheetTap">
+    <view class="login-method-modal__handle"></view>
+    <text class="login-method-modal__title">{{title}}</text>
+
+    <view class="login-method-modal__methods">
+      <block wx:for="{{options}}" wx:key="key">
+        <view
+          class="login-method-modal__method {{item.key == selectedKey ? 'login-method-modal__method--active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="handleMethodTap"
+        >
+          <view class="login-method-modal__icon login-method-modal__icon--{{item.icon}}">
+            <view class="login-method-modal__icon-core"></view>
+          </view>
+          <text class="login-method-modal__text">{{item.text}}</text>
+          <view class="login-method-modal__corner login-method-modal__corner--tl"></view>
+          <view class="login-method-modal__corner login-method-modal__corner--br"></view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

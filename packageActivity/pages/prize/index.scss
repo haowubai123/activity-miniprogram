@@ -1,0 +1,355 @@
+$page-bg: #07111a;
+$panel-bg: #101f2d;
+$panel-deep: #08131d;
+$blue: #245bff;
+$lime: #b9ff27;
+$red: #ff465b;
+$text-main: #ffffff;
+$text-muted: rgba(255, 255, 255, 0.62);
+
+.prize-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #111f2d 0%, $page-bg 45%, #060d14 100%);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 112rpx;
+    z-index: 0;
+    width: 22rpx;
+    background: linear-gradient(180deg, $blue, rgba(36, 91, 255, 0.18));
+  }
+
+  &::before {
+    left: 0;
+  }
+
+  &::after {
+    right: 0;
+  }
+
+  &__scroll {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+  }
+
+  &__shell {
+    position: relative;
+    min-height: 100vh;
+    padding: 54rpx 48rpx 160rpx;
+  }
+
+  &__pool {
+    margin-top: 44rpx;
+  }
+
+  &__actions {
+    margin-top: 72rpx;
+  }
+}
+
+.prize-header {
+  position: relative;
+  text-align: center;
+
+  &__watermark {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 8rpx;
+    color: rgba(255, 255, 255, 0.035);
+    font-size: 88rpx;
+    font-weight: 900;
+    letter-spacing: 6rpx;
+  }
+
+  &__title {
+    position: relative;
+    z-index: 2;
+    display: block;
+    color: $text-main;
+    font-size: 58rpx;
+    font-weight: 900;
+    line-height: 1.1;
+    text-shadow: 0 8rpx 0 rgba(0, 0, 0, 0.25);
+  }
+
+  &__subtitle {
+    position: relative;
+    z-index: 2;
+    display: block;
+    margin-top: 14rpx;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 24rpx;
+    letter-spacing: 7rpx;
+  }
+
+  &__marks {
+    display: flex;
+    justify-content: center;
+    gap: 86rpx;
+    margin-top: 30rpx;
+    color: $lime;
+    font-size: 28rpx;
+    line-height: 1;
+  }
+}
+
+.prize-pool {
+  position: relative;
+  padding: 48rpx 26rpx 34rpx;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent 34%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.04), transparent 42%),
+    rgba(12, 27, 40, 0.82);
+  border: 2rpx solid rgba(81, 122, 148, 0.28);
+
+  &__corner {
+    position: absolute;
+    width: 42rpx;
+    height: 42rpx;
+    border: 2rpx solid $lime;
+    transform: rotate(45deg);
+  }
+
+  &__corner--left {
+    left: -22rpx;
+    top: -22rpx;
+  }
+
+  &__corner--right {
+    right: -22rpx;
+    top: -22rpx;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28rpx;
+    row-gap: 48rpx;
+    margin-top: 56rpx;
+  }
+}
+
+.featured-prize {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  &__keyboard {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5rpx;
+    width: 370rpx;
+    padding: 22rpx 20rpx;
+    background: linear-gradient(180deg, #ffd64a, #a64b17);
+    border-radius: 10rpx;
+    box-shadow: 0 16rpx 26rpx rgba(0, 0, 0, 0.28);
+  }
+
+  &__keyboard::before {
+    content: "";
+    position: absolute;
+    left: 62rpx;
+    top: -62rpx;
+    width: 3rpx;
+    height: 62rpx;
+    background: rgba(255, 255, 255, 0.48);
+  }
+
+  &__key {
+    height: 18rpx;
+    border-radius: 3rpx;
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  &__key:nth-child(3n) {
+    background: #ff624a;
+  }
+
+  &__key:nth-child(5n) {
+    background: #5e3627;
+  }
+
+  &__badge {
+    margin-top: 28rpx;
+    color: rgba(255, 255, 255, 0.28);
+    font-size: 22rpx;
+  }
+
+  &__name {
+    display: block;
+    width: 490rpx;
+    margin-top: 8rpx;
+    color: $text-muted;
+    font-size: 27rpx;
+    line-height: 1.35;
+  }
+}
+
+.prize-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 225rpx;
+  text-align: center;
+
+  &--stickers {
+    grid-column: 2;
+  }
+
+  &__visual {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 58rpx);
+    gap: 12rpx;
+    justify-content: center;
+    align-items: center;
+    min-height: 108rpx;
+  }
+
+  &--card &__visual {
+    grid-template-columns: repeat(2, 62rpx);
+  }
+
+  &--charms &__visual {
+    grid-template-columns: repeat(3, 34rpx);
+    gap: 14rpx;
+  }
+
+  &--rings &__visual {
+    grid-template-columns: repeat(2, 72rpx);
+  }
+
+  &--stickers &__visual {
+    grid-template-columns: repeat(2, 76rpx);
+  }
+
+  &__piece {
+    width: 58rpx;
+    height: 58rpx;
+    border-radius: 10rpx;
+    box-shadow: inset 0 0 0 3rpx rgba(0, 0, 0, 0.12), 0 10rpx 18rpx rgba(0, 0, 0, 0.22);
+  }
+
+  &--card &__piece {
+    width: 62rpx;
+    height: 82rpx;
+    border-radius: 8rpx;
+  }
+
+  &--charms &__piece {
+    width: 34rpx;
+    height: 44rpx;
+    border-radius: 50% 50% 44% 44%;
+  }
+
+  &--rings &__piece {
+    width: 72rpx;
+    height: 72rpx;
+    border-radius: 50%;
+    background-clip: padding-box;
+    border: 12rpx solid rgba(255, 255, 255, 0.18);
+  }
+
+  &--stickers &__piece {
+    width: 76rpx;
+    height: 54rpx;
+    border-radius: 8rpx;
+  }
+
+  &__name,
+  &__desc {
+    display: block;
+    color: $text-muted;
+    font-size: 27rpx;
+    line-height: 1.32;
+  }
+
+  &__name {
+    margin-top: 22rpx;
+  }
+}
+
+.prize-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &__button {
+    width: 300rpx;
+    height: 62rpx;
+    margin: 0;
+    border-radius: 0;
+    color: $text-main;
+    background: $red;
+    font-size: 30rpx;
+    font-weight: 900;
+    line-height: 62rpx;
+  }
+
+  &__button::after {
+    border: 0;
+  }
+
+  &__button--hover {
+    opacity: 0.88;
+  }
+
+  &__meta {
+    display: flex;
+    gap: 48rpx;
+    margin-top: 20rpx;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 25rpx;
+  }
+
+  &__link {
+    padding-bottom: 5rpx;
+    border-bottom: 2rpx solid rgba(255, 255, 255, 0.42);
+  }
+}
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  height: 112rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #ffffff;
+  box-shadow: 0 -10rpx 28rpx rgba(0, 0, 0, 0.18);
+
+  &__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6rpx;
+    color: #a5acb8;
+    font-size: 22rpx;
+  }
+
+  &__item--active {
+    color: $blue;
+  }
+
+  &__icon {
+    font-size: 34rpx;
+    line-height: 1;
+  }
+
+  &__text {
+    line-height: 1;
+  }
+}

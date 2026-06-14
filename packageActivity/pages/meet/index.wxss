@@ -1,0 +1,280 @@
+.meet-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #132333 0%, #07111a 42%, #050b12 100%);
+}
+
+.meet-page__scroll {
+  height: 100vh;
+}
+
+.meet-page__shell {
+  min-height: 100vh;
+  padding: 56rpx 0 150rpx;
+}
+
+.meet-page__poster {
+  margin-top: 40rpx;
+}
+
+.meet-page__actions {
+  margin-top: 42rpx;
+}
+
+.meet-header {
+  position: relative;
+  text-align: center;
+}
+
+.meet-header__watermark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  color: rgba(255, 255, 255, 0.035);
+  font-size: 88rpx;
+  font-weight: 900;
+  letter-spacing: 6rpx;
+}
+
+.meet-header__title {
+  position: relative;
+  z-index: 2;
+  display: block;
+  color: #ffffff;
+  font-size: 44rpx;
+  font-weight: 900;
+  line-height: 1.1;
+  text-shadow: 0 8rpx 0 rgba(0, 0, 0, 0.3);
+}
+
+.meet-header__subtitle {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin-top: 8rpx;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 18rpx;
+  letter-spacing: 5rpx;
+}
+
+.meet-header__marks {
+  display: flex;
+  justify-content: center;
+  gap: 86rpx;
+  margin-top: 36rpx;
+  color: #b9ff27;
+  font-size: 24rpx;
+  line-height: 1;
+}
+
+.meet-poster {
+  position: relative;
+  height: 765rpx;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 38%), linear-gradient(180deg, #1e4eff 0%, #163cff 54%, #10243a 100%);
+}
+
+.meet-poster::before,
+.meet-poster::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 42rpx;
+  background: #09141e;
+  clip-path: polygon(0 0, 42rpx 0, 74rpx 100%, calc(100% - 74rpx) 100%, calc(100% - 42rpx) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.meet-poster::before {
+  top: 0;
+}
+
+.meet-poster::after {
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+.meet-poster__blueprint {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: radial-gradient(circle at 70% 18%, rgba(185, 255, 39, 0.2), transparent 42rpx), linear-gradient(120deg, transparent 0 42%, rgba(255, 255, 255, 0.09) 43% 44%, transparent 45%), linear-gradient(300deg, transparent 0 52%, rgba(255, 255, 255, 0.08) 53% 54%, transparent 55%);
+  opacity: 0.78;
+}
+
+.meet-poster__guest {
+  position: absolute;
+  bottom: 132rpx;
+  z-index: 2;
+  width: 240rpx;
+  text-align: center;
+}
+
+.meet-poster__guest--left {
+  left: -18rpx;
+}
+
+.meet-poster__guest--center {
+  left: 200rpx;
+  z-index: 4;
+  width: 350rpx;
+}
+
+.meet-poster__guest--right {
+  right: -10rpx;
+}
+
+.meet-poster__avatar {
+  margin: 0 auto;
+  border-radius: 48% 52% 44% 56%;
+  box-shadow: 0 18rpx 34rpx rgba(0, 0, 0, 0.28);
+}
+
+.meet-poster__avatar--left,
+.meet-poster__avatar--right {
+  width: 210rpx;
+  height: 300rpx;
+  background: radial-gradient(circle at 50% 24%, #f6d4c9 0 54rpx, transparent 55rpx), linear-gradient(160deg, #1d2331 0 42%, #d9dce2 43% 68%, #49576a 69%);
+}
+
+.meet-poster__avatar--center {
+  width: 292rpx;
+  height: 410rpx;
+  background: radial-gradient(circle at 50% 18%, #ffe1d5 0 62rpx, transparent 63rpx), linear-gradient(150deg, #111521 0 25%, #b9ff6f 26% 72%, #e6ffe2 73%);
+}
+
+.meet-poster__avatar--right {
+  background: radial-gradient(circle at 50% 24%, #f4d7cb 0 54rpx, transparent 55rpx), linear-gradient(160deg, #1b1f2b 0 44%, #29313d 45% 75%, #596476 76%);
+}
+
+.meet-poster__name {
+  position: absolute;
+  top: 108rpx;
+  right: 18rpx;
+  padding: 8rpx 8rpx;
+  color: #ffffff;
+  background: rgba(6, 14, 22, 0.78);
+  border-left: 3rpx solid #b9ff27;
+  font-size: 22rpx;
+  line-height: 1.1;
+  writing-mode: vertical-rl;
+}
+
+.meet-poster__guest--left .meet-poster__name {
+  right: 8rpx;
+}
+
+.meet-poster__guest--center .meet-poster__name {
+  right: 36rpx;
+}
+
+.meet-poster__copy {
+  position: absolute;
+  left: 46rpx;
+  right: 132rpx;
+  bottom: 90rpx;
+  z-index: 5;
+}
+
+.meet-poster__title {
+  display: block;
+  color: #ffffff;
+  font-size: 56rpx;
+  font-weight: 900;
+  line-height: 1.05;
+  text-shadow: 0 8rpx 0 rgba(0, 0, 0, 0.22);
+}
+
+.meet-poster__date {
+  position: absolute;
+  right: 48rpx;
+  bottom: 128rpx;
+  z-index: 5;
+  color: #b9ff27;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.meet-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 48rpx;
+}
+
+.meet-actions__tips {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 22rpx;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.meet-actions__button {
+  width: 300rpx;
+  height: 62rpx;
+  margin: 28rpx 0 0;
+  border-radius: 0;
+  color: #ffffff;
+  background: #ff465b;
+  font-size: 28rpx;
+  font-weight: 900;
+  line-height: 62rpx;
+}
+
+.meet-actions__button::after {
+  border: 0;
+}
+
+.meet-actions__button--hover {
+  opacity: 0.88;
+}
+
+.meet-actions__rule {
+  margin-top: 18rpx;
+  padding-bottom: 5rpx;
+  color: rgba(255, 255, 255, 0.78);
+  border-bottom: 2rpx solid rgba(255, 255, 255, 0.42);
+  font-size: 22rpx;
+}
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  height: 112rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #ffffff;
+  box-shadow: 0 -10rpx 28rpx rgba(0, 0, 0, 0.18);
+}
+
+.tabbar__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  color: #a5acb8;
+  font-size: 22rpx;
+}
+
+.tabbar__item--active {
+  color: #245bff;
+}
+
+.tabbar__icon {
+  font-size: 34rpx;
+  line-height: 1;
+}
+
+.tabbar__text {
+  line-height: 1;
+}

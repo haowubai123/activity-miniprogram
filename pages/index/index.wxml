@@ -1,0 +1,94 @@
+<view class="entry">
+  <view class="entry__panel">
+    <text class="entry__eyebrow">组件示例</text>
+    <text class="entry__title">活动弹窗组件示例</text>
+    <text class="entry__desc">首页示例完整演示组件注册、状态控制、打开和关闭事件。</text>
+
+    <button class="entry__button" bindtap="goActivity">进入活动地图</button>
+    <button class="entry__button entry__button--ghost" bindtap="openMeetRuleModal">
+      查看见面会规则
+    </button>
+    <button class="entry__button entry__button--ghost" bindtap="openLotteryResultModal">
+      查看抽奖结果
+    </button>
+    <button class="entry__button entry__button--ghost" bindtap="openMyPrizeModal">
+      查看我的奖品
+    </button>
+    <button class="entry__button entry__button--ghost" bindtap="openMyPrizeRedeemedModal">
+      查看已核销奖品
+    </button>
+    <button class="entry__button entry__button--ghost" bindtap="openScanRedeemModal">
+      查看扫码核销
+    </button>
+    <button class="entry__button entry__button--ghost" bindtap="openRedeemFailModal">
+      查看核销失败
+    </button>
+    <button class="entry__button entry__button--ghost" bindtap="openPrizeRedeemModal">
+      查看兑奖核销
+    </button>
+    <button class="entry__button entry__button--ghost" bindtap="openLoginMethodModal">
+      查看登录方式
+    </button>
+    <button class="entry__button entry__button--ghost" bindtap="openPlatformSelectModal">
+      查看选择平台
+    </button>
+    <button class="entry__button entry__button--ghost" bindtap="openChangshaWashouModal">
+      查看长沙瓦手
+    </button>
+    <button class="entry__button entry__button--ghost" bindtap="openLotteryLoadingModal">
+      查看抽奖 Loading
+    </button>
+  </view>
+
+  <meet-rule-modal
+    visible="{{showRuleModal}}"
+    bindclose="closeMeetRuleModal"
+  />
+  <lottery-result-modal
+    visible="{{showLotteryResultModal}}"
+    bindclose="closeLotteryResultModal"
+  />
+  <my-prize-modal
+    visible="{{showMyPrizeModal}}"
+    bindclose="closeMyPrizeModal"
+  />
+  <my-prize-redeemed-modal
+    visible="{{showMyPrizeRedeemedModal}}"
+    bindclose="closeMyPrizeRedeemedModal"
+  />
+  <scan-redeem-modal
+    visible="{{showScanRedeemModal}}"
+    bindclose="closeScanRedeemModal"
+    bindscan="handleScanRedeem"
+  />
+  <redeem-fail-modal
+    visible="{{showRedeemFailModal}}"
+    bindclose="closeRedeemFailModal"
+    bindretry="handleRedeemRetry"
+  />
+  <prize-redeem-modal
+    visible="{{showPrizeRedeemModal}}"
+    bindclose="closePrizeRedeemModal"
+    bindconfirm="handlePrizeRedeemConfirm"
+  />
+  <login-method-modal
+    visible="{{showLoginMethodModal}}"
+    selected-key="{{selectedLoginMethod}}"
+    bindclose="closeLoginMethodModal"
+    bindselect="handleLoginMethodSelect"
+  />
+  <platform-select-modal
+    visible="{{showPlatformSelectModal}}"
+    selected-key="{{selectedPlatform}}"
+    bindclose="closePlatformSelectModal"
+    bindselect="handlePlatformSelect"
+  />
+  <changsha-washou-modal
+    visible="{{showChangshaWashouModal}}"
+    bindclose="closeChangshaWashouModal"
+    bindenter="handleChangshaWashouEnter"
+  />
+  <lottery-loading-modal
+    visible="{{showLotteryLoadingModal}}"
+  />
+</view>

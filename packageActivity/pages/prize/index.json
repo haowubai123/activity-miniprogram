@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "奖品兑换",
+  "navigationBarBackgroundColor": "#101a24",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "lottery-result-modal": "../../../components/lottery-result-modal/index",
+    "my-prize-modal": "../../../components/my-prize-modal/index"
+  }
+}

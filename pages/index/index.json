@@ -1,0 +1,16 @@
+{
+  "navigationBarTitleText": "长沙活动",
+  "usingComponents": {
+    "meet-rule-modal": "../../components/meet-rule-modal/index",
+    "lottery-result-modal": "../../components/lottery-result-modal/index",
+    "my-prize-modal": "../../components/my-prize-modal/index",
+    "my-prize-redeemed-modal": "../../components/my-prize-redeemed-modal/index",
+    "scan-redeem-modal": "../../components/scan-redeem-modal/index",
+    "redeem-fail-modal": "../../components/redeem-fail-modal/index",
+    "prize-redeem-modal": "../../components/prize-redeem-modal/index",
+    "login-method-modal": "../../components/login-method-modal/index",
+    "platform-select-modal": "../../components/platform-select-modal/index",
+    "changsha-washou-modal": "../../components/changsha-washou-modal/index",
+    "lottery-loading-modal": "../../components/lottery-loading-modal/index"
+  }
+}

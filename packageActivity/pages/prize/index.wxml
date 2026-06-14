@@ -1,0 +1,79 @@
+<view class="prize-page">
+  <scroll-view class="prize-page__scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="prize-page__shell">
+      <!-- 奖池标题区，和蓝湖中的 PRIZE POOL LIST 主视觉对应。 -->
+      <view class="prize-page__header prize-header">
+        <text class="prize-header__watermark">VALORANT</text>
+        <text class="prize-header__title">奖池列表</text>
+        <text class="prize-header__subtitle">PRIZE POOL LIST</text>
+        <view class="prize-header__marks">
+          <text>▪</text>
+          <text>−</text>
+          <text>∘</text>
+          <text>⌃</text>
+        </view>
+      </view>
+
+      <view class="prize-page__pool prize-pool">
+        <view class="prize-pool__corner prize-pool__corner--left"></view>
+        <view class="prize-pool__corner prize-pool__corner--right"></view>
+
+        <view class="prize-pool__featured featured-prize">
+          <view class="featured-prize__keyboard">
+            <block wx:for="{{keyboardKeys}}" wx:key="*this">
+              <view class="featured-prize__key"></view>
+            </block>
+          </view>
+          <text class="featured-prize__badge">{{featuredPrize.badge}}</text>
+          <text class="featured-prize__name">{{featuredPrize.name}}</text>
+        </view>
+
+        <view class="prize-pool__grid">
+          <block wx:for="{{prizes}}" wx:key="id">
+            <view class="prize-item prize-item--{{item.type}}">
+              <view class="prize-item__visual">
+                <block wx:for="{{item.colors}}" wx:key="*this">
+                  <view class="prize-item__piece" style="background: {{item}};"></view>
+                </block>
+              </view>
+              <text class="prize-item__name">{{item.name}}</text>
+              <text class="prize-item__desc">({{item.desc}})</text>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <view class="prize-page__actions prize-actions">
+        <button class="prize-actions__button" hover-class="prize-actions__button--hover" bindtap="handleDraw">
+          立即抽奖
+        </button>
+        <view class="prize-actions__meta">
+          <text>剩余次数: {{drawCount}}</text>
+          <text class="prize-actions__link" bindtap="handleMyPrize">我的奖品</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="prize-page__tabbar tabbar">
+    <block wx:for="{{tabs}}" wx:key="key">
+      <view
+        class="tabbar__item {{item.active ? 'tabbar__item--active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="handleTabTap"
+      >
+        <text class="tabbar__icon">{{item.icon}}</text>
+        <text class="tabbar__text">{{item.text}}</text>
+      </view>
+    </block>
+  </view>
+
+  <lottery-result-modal
+    visible="{{showLotteryResultModal}}"
+    bindclose="closeLotteryResultModal"
+  />
+  <my-prize-modal
+    visible="{{showMyPrizeModal}}"
+    bindclose="closeMyPrizeModal"
+  />
+</view>

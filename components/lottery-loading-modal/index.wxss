@@ -1,0 +1,131 @@
+.lottery-loading-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.lottery-loading-modal__mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 200ms ease;
+}
+
+.lottery-loading-modal__mask--enter {
+  background: rgba(0, 0, 0, 0.58);
+}
+
+.lottery-loading-modal__mask--leave {
+  background: rgba(0, 0, 0, 0);
+}
+
+.lottery-loading-modal__loader {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translate(-50%, -46%) scale(0.92);
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.2, 0.9, 0.22, 1);
+}
+
+.lottery-loading-modal__loader--enter {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.lottery-loading-modal__loader--leave {
+  opacity: 0;
+  transform: translate(-50%, -48%) scale(0.96);
+}
+
+.lottery-loading-modal__ring {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 118rpx;
+  height: 118rpx;
+  border: 8rpx solid #bcff2f;
+  border-radius: 50%;
+  box-shadow: 0 0 22rpx rgba(188, 255, 47, 0.42);
+  animation: lottery-loading-pulse 1180ms ease-in-out infinite;
+}
+
+.lottery-loading-modal__ring::after {
+  content: "";
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  bottom: -8rpx;
+  left: -8rpx;
+  border: 8rpx solid transparent;
+  border-top-color: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  animation: lottery-loading-spin 880ms linear infinite;
+}
+
+.lottery-loading-modal__bolt {
+  position: relative;
+  width: 68rpx;
+  height: 52rpx;
+}
+
+.lottery-loading-modal__bolt-mark {
+  position: absolute;
+  left: 8rpx;
+  width: 52rpx;
+  height: 18rpx;
+  background: #bcff2f;
+  transform: skewX(-24deg);
+}
+
+.lottery-loading-modal__bolt-mark--top {
+  top: 8rpx;
+  box-shadow: 0 14rpx 0 #6dad1b;
+}
+
+.lottery-loading-modal__bolt-mark--bottom {
+  left: 20rpx;
+  bottom: 4rpx;
+  width: 42rpx;
+  background: #6dad1b;
+}
+
+.lottery-loading-modal__text {
+  margin-top: 18rpx;
+  color: #bcff2f;
+  font-size: 24rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 0 12rpx rgba(188, 255, 47, 0.32);
+}
+
+@keyframes lottery-loading-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lottery-loading-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "description": "长沙活动小程序子包",
+  "miniprogramRoot": "",
+  "projectname": "changsha-activity-miniprogram",
+  "setting": {
+    "compileHotReLoad": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "appid": "wx24fdf76307dc6797",
+  "libVersion": "3.8.0",
+  "compileType": "miniprogram",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "condition": {},
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  }
+}

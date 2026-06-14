@@ -1,0 +1,43 @@
+<view wx:if="{{mounted}}" class="my-prize-modal">
+  <view class="my-prize-modal__mask {{maskClass}}" bindtap="handleMaskTap"></view>
+
+  <view class="my-prize-modal__content">
+    <view class="my-prize-modal__panel {{panelClass}}" catchtap="handlePanelTap">
+      <view class="my-prize-modal__rail my-prize-modal__rail--left"></view>
+      <view class="my-prize-modal__rail my-prize-modal__rail--right"></view>
+
+      <view class="my-prize-modal__inner">
+        <text class="my-prize-modal__watermark">VALORANT</text>
+        <text class="my-prize-modal__title">{{title}}</text>
+        <text class="my-prize-modal__subtitle">兑换时请向工作人员出示</text>
+
+        <view class="my-prize-modal__prize-card" bindtap="handlePrizeTap">
+          <view class="my-prize-modal__keyboard">
+            <block wx:for="{{keyboardKeys}}" wx:key="*this">
+              <view class="my-prize-modal__key"></view>
+            </block>
+          </view>
+          <view class="my-prize-modal__prize-info">
+            <text class="my-prize-modal__prize-name">{{prizeName}}</text>
+            <text class="my-prize-modal__prize-code">兑换码 {{exchangeCode}}</text>
+          </view>
+          <text class="my-prize-modal__arrow">›</text>
+        </view>
+
+        <view class="my-prize-modal__qr">
+          <block wx:for="{{qrRows}}" wx:key="id" wx:for-item="row">
+            <view class="my-prize-modal__qr-row">
+              <block wx:for="{{row.cells}}" wx:key="id" wx:for-item="cell">
+                <view class="my-prize-modal__qr-cell {{cell.active ? 'my-prize-modal__qr-cell--active' : ''}}"></view>
+              </block>
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <view class="my-prize-modal__close" bindtap="requestClose">
+      <text>×</text>
+    </view>
+  </view>
+</view>

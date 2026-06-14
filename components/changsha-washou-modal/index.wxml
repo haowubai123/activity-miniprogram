@@ -1,0 +1,30 @@
+<view wx:if="{{mounted}}" class="changsha-washou-modal">
+  <view class="changsha-washou-modal__mask {{maskClass}}" bindtap="handleMaskTap"></view>
+
+  <view class="changsha-washou-modal__sheet {{sheetClass}}" catchtap="handleSheetTap">
+    <view class="changsha-washou-modal__close" bindtap="requestClose">
+      <text>×</text>
+    </view>
+
+    <view class="changsha-washou-modal__profile">
+      <view class="changsha-washou-modal__avatar">
+        <view class="changsha-washou-modal__ear changsha-washou-modal__ear--left"></view>
+        <view class="changsha-washou-modal__ear changsha-washou-modal__ear--right"></view>
+        <view class="changsha-washou-modal__face">
+          <view class="changsha-washou-modal__eye changsha-washou-modal__eye--left"></view>
+          <view class="changsha-washou-modal__eye changsha-washou-modal__eye--right"></view>
+          <view class="changsha-washou-modal__muzzle"></view>
+        </view>
+      </view>
+
+      <text class="changsha-washou-modal__name">
+        {{nickname}}<text class="changsha-washou-modal__name-no">{{nicknameNo}}</text>
+      </text>
+      <text class="changsha-washou-modal__id">{{userId}}</text>
+    </view>
+
+    <button class="changsha-washou-modal__button" hover-class="changsha-washou-modal__button--hover" bindtap="handleEnterTap">
+      {{buttonText}}
+    </button>
+  </view>
+</view>

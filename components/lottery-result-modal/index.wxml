@@ -1,0 +1,30 @@
+<view wx:if="{{mounted}}" class="lottery-result-modal">
+  <view class="lottery-result-modal__mask {{maskClass}}" bindtap="handleMaskTap"></view>
+
+  <view class="lottery-result-modal__content">
+    <view class="lottery-result-modal__panel {{panelClass}}" catchtap="handlePanelTap">
+      <view class="lottery-result-modal__rail lottery-result-modal__rail--left"></view>
+      <view class="lottery-result-modal__rail lottery-result-modal__rail--right"></view>
+
+      <view class="lottery-result-modal__inner">
+        <text class="lottery-result-modal__watermark">VALORANT</text>
+        <text class="lottery-result-modal__title">{{title}}</text>
+        <text class="lottery-result-modal__message">{{message}}</text>
+
+        <view class="lottery-result-modal__prize">
+          <view class="lottery-result-modal__keyboard">
+            <block wx:for="{{keyboardKeys}}" wx:key="*this">
+              <view class="lottery-result-modal__key"></view>
+            </block>
+          </view>
+        </view>
+
+        <text class="lottery-result-modal__name">{{prizeName}}</text>
+      </view>
+    </view>
+
+    <view class="lottery-result-modal__close" bindtap="requestClose">
+      <text>×</text>
+    </view>
+  </view>
+</view>

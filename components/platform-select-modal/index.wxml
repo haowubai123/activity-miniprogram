@@ -1,0 +1,26 @@
+<view wx:if="{{mounted}}" class="platform-select-modal">
+  <view class="platform-select-modal__mask {{maskClass}}" bindtap="handleMaskTap"></view>
+
+  <view class="platform-select-modal__sheet {{sheetClass}}" catchtap="handleSheetTap">
+    <view class="platform-select-modal__handle"></view>
+    <text class="platform-select-modal__title">{{title}}</text>
+
+    <view class="platform-select-modal__grid">
+      <block wx:for="{{platforms}}" wx:key="key">
+        <view
+          class="platform-select-modal__item platform-select-modal__item--{{item.icon}} {{item.key == selectedKey ? 'platform-select-modal__item--active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="handlePlatformTap"
+        >
+          <view class="platform-select-modal__icon platform-select-modal__icon--{{item.icon}}">
+            <view class="platform-select-modal__bubble platform-select-modal__bubble--main"></view>
+            <view class="platform-select-modal__bubble platform-select-modal__bubble--sub"></view>
+          </view>
+          <text class="platform-select-modal__text">{{item.text}}</text>
+          <view class="platform-select-modal__corner platform-select-modal__corner--tl"></view>
+          <view class="platform-select-modal__corner platform-select-modal__corner--br"></view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>
